@@ -151,9 +151,25 @@ The backend exposes the following HTTP endpoints under `/api`:
 ## Notes
 
 - The backend uses permissive CORS so the frontend can communicate during development.
-- The frontend defaults to backend API URL `http://127.0.0.1:8085/api`.
+- The frontend defaults to backend API URL `http://127.0.0.1:8085/api` in development and `/api` in production.
 - Use `VITE_API_URL` in `frontend/.env` or Vite config to override the API base URL if needed.
 - Document IDs are auto-detected from schema fields named `id` or `_id` if not explicitly provided.
+
+## Deploying to Vercel
+
+### Frontend
+- Deploy the `frontend/` folder as a Vercel project.
+- The existing `frontend/vercel.json` rewrites all routes to `index.html` so the React SPA works correctly.
+- On Vercel, set `VITE_API_URL` to your deployed backend URL, for example `https://your-backend.vercel.app/api`.
+
+### Backend
+- Deploy the `backend/` folder as a separate Vercel project if you want the Rust API hosted there.
+- Create `backend/vercel.json` with the Rust builder so Vercel understands how to build the backend.
+- The backend now reads `PORT` from the environment, which Vercel provides automatically.
+
+### Important
+- The current backend is a stateful Axum server and expects a long-running process. Vercel functions are serverless by design, so for the best experience this backend is better hosted on a Rust-compatible server or platform that supports persistent processes.
+- If you do deploy the backend separately on Vercel, configure the frontend `VITE_API_URL` setting to point to that backend.
 
 ## Directory Structure
 
