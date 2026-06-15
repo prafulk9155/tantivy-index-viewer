@@ -62,7 +62,7 @@ interface AppState {
   setBackendUrl: (url: string) => void;
 }
 
-export const BACKEND_URL = 'http://127.0.0.1:8085/api';
+export const BACKEND_URL = (import.meta.env.VITE_API_URL as string) || (import.meta.env.DEV ? 'http://127.0.0.1:8085/api' : '/api');
 
 // Safe localStorage helper
 const getLocal = <T>(key: string, fallback: T): T => {
@@ -95,7 +95,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   savedQueries: getLocal('savedQueries', []),
   themeMode: getLocal('themeMode', 'dark'),
   idField: getLocal('idField', 'id'),
-  backendUrl: getLocal('backendUrl', (import.meta.env.VITE_API_URL as string) || 'http://127.0.0.1:8085/api'),
+  backendUrl: getLocal('backendUrl', BACKEND_URL),
 
   connectIndex: async (path: string) => {
     set({ connectionStatus: 'connecting', error: null });
