@@ -120,6 +120,12 @@ export const App: React.FC = () => {
 
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-primary)' }}>
+      {import.meta.env.VITE_DEMO === 'true' && (
+        <Box role="note" sx={{ px: 3, py: 0.75, textAlign: 'center', fontSize: 13, background: 'var(--primary)', color: '#fff' }}>
+          Live demo: 1,000 sample documents, searched in your browser. Your changes are lost on reload.{' '}
+          <a href="https://github.com/prafulk9155/tantivy-index-viewer" style={{ color: 'inherit' }}>Source code</a>
+        </Box>
+      )}
       {/* Top Header */}
       <Box
         sx={{
