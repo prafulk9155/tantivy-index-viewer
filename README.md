@@ -8,6 +8,12 @@ A local web-based viewer and manager for Tantivy search indexes. This repository
 - `frontend/` — React + TypeScript + Vite UI to connect to the backend, inspect schema, run searches, view segments, and edit documents.
 - `mock_index/` — sample mock Tantivy index files included for development or quick testing.
 
+## Preview
+
+![Search console: 60 results for laptop AND price:[100 TO 1500]](docs/images/search.png)
+
+![Dashboard with document, segment and size counts](docs/images/dashboard.png)
+
 ## Features
 
 - Open a local Tantivy index directory
