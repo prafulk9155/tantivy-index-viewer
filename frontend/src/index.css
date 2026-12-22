@@ -143,3 +143,8 @@ h1, h2, h3, h4, h5, h6 {
 .gradient-bg {
   background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(192, 132, 252, 0.1) 100%);
 }
+
+/* MUI Paper sets its own dark text colour, which is unreadable on the dark theme. */
+.MuiPaper-root.MuiPaper-root {
+  color: var(--text-primary);
+}

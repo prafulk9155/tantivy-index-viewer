@@ -1,5 +1,7 @@
 # Tantivy Viewer Web
 
+**Live demo:** https://tantivy-index-viewer.vercel.app (1,000 sample documents, searched in your browser; no install)
+
 A local web-based viewer and manager for Tantivy search indexes. This repository includes:
 
 - `backend/` — Rust backend using `axum` and `tantivy` to open, query, modify, and export local Tantivy indexes.
@@ -154,6 +156,10 @@ The backend exposes the following HTTP endpoints under `/api`:
 - The frontend defaults to backend API URL `http://127.0.0.1:8085/api` in development and `/api` in production.
 - Use `VITE_API_URL` in `frontend/.env` or Vite config to override the API base URL if needed.
 - Document IDs are auto-detected from schema fields named `id` or `_id` if not explicitly provided.
+
+## Hosted demo
+
+`npm run build:demo` (in `frontend/`) builds the UI with an in-memory backend, `src/demo/`, that answers the same `/api` routes from the documents of `mock_index/`. It supports terms, fields, `AND` / `OR` / `NOT`, phrases, ranges and `~`. The root `vercel.json` deploys this build. A normal `npm run build` still talks to the real backend.
 
 ## Deploying to Vercel
 
